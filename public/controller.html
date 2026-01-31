@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Control del Cronometro</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="controller">
+  <main class="controller-wrap">
+    <div id="time" class="time">00:00.00</div>
+    <div class="room">
+      Sala: <span id="room-id"></span>
+    </div>
+    <div class="buttons">
+      <button id="start" class="btn primary">Iniciar</button>
+      <button id="pause" class="btn">Pausar</button>
+      <button id="reset" class="btn danger">Resetear</button>
+    </div>
+    <button id="copy" class="btn ghost copy-btn">
+      <span class="copy-icon" aria-hidden="true">🔗</span>
+      <span class="copy-text">Copiar link</span>
+    </button>
+    <div id="status" class="status">En pausa</div>
+    <p class="hint">Abre la vista principal en <strong>/display?room=</strong>.</p>
+  </main>
+  <script src="/controller.js"></script>
+</body>
+</html>

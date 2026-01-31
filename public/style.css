@@ -1,0 +1,155 @@
+:root {
+  --bg: #0c0f14;
+  --accent: #ffb000;
+  --accent-2: #f25f5c;
+  --text: #f7f7f2;
+  --muted: #a5a5a5;
+  --card: rgba(255, 255, 255, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 20% 10%, #1a1d26, var(--bg));
+  min-height: 100vh;
+}
+
+.display,
+.controller {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.display-wrap,
+.controller-wrap {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+}
+
+.display .time {
+  font-size: clamp(7rem, 24vw, 24rem);
+  letter-spacing: 0.02em;
+}
+
+.controller .time {
+  font-size: clamp(2.2rem, 9vw, 7.2rem);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  white-space: nowrap;
+  width: 100%;
+  text-align: center;
+  display: block;
+  padding: 0 0.1em;
+}
+
+.status {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.controller-wrap {
+  width: min(560px, 90vw);
+  background: var(--card);
+  border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 2rem 0 1rem;
+}
+
+.btn {
+  border: 0;
+  padding: 0.9rem 0.5rem;
+  font-size: 1rem;
+  border-radius: 999px;
+  background: #2b2f3a;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.2rem;
+  margin: 0 auto;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.copy-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.copy-btn:active {
+  transform: translateY(0);
+}
+
+.copy-btn .copy-icon {
+  font-size: 1.1rem;
+}
+
+.copy-btn.copied {
+  background: rgba(0, 255, 155, 0.12);
+  border-color: rgba(0, 255, 155, 0.5);
+  color: #bfffe7;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--accent), #ff7a00);
+  color: #0c0f14;
+  font-weight: 600;
+}
+
+.btn.danger {
+  background: linear-gradient(135deg, var(--accent-2), #f32a48);
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.room {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 560px) {
+  .buttons {
+    grid-template-columns: 1fr;
+  }
+}
